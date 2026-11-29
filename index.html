@@ -1,0 +1,1853 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AeroGlass Moto — Hydrogen Liquid Glass Bike Accessories</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+            body: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            pearl: '#f7faff',
+            ink: '#0f172a',
+            ice: '#e0f2fe',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --glass-bg: rgba(255, 255, 255, 0.58);
+      --glass-bg-strong: rgba(255, 255, 255, 0.74);
+      --glass-bg-soft: rgba(255, 255, 255, 0.42);
+      --glass-border-light: rgba(255, 255, 255, 0.92);
+      --glass-border-soft: rgba(186, 214, 255, 0.48);
+      --glass-shadow: 0 18px 45px -12px rgba(56, 114, 204, 0.14), 0 4px 16px -4px rgba(15, 23, 42, 0.05);
+      --glass-shadow-hover: 0 28px 60px -14px rgba(37, 99, 235, 0.22), 0 8px 24px -6px rgba(14, 165, 233, 0.12);
+      --glass-inset: inset 0 2px 3px rgba(255, 255, 255, 0.96), inset 0 -2px 8px rgba(140, 180, 255, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: #f7faff;
+      color: #0f172a;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient Floating Mesh Aura Background */
+    .liquid-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(186, 230, 253, 0.65) 0%, transparent 45%),
+        radial-gradient(circle at 86% 18%, rgba(199, 210, 254, 0.55) 0%, transparent 42%),
+        radial-gradient(circle at 75% 82%, rgba(165, 243, 252, 0.52) 0%, transparent 46%),
+        radial-gradient(circle at 20% 85%, rgba(224, 231, 255, 0.6) 0%, transparent 48%),
+        linear-gradient(135deg, #f8fbff 0%, #eef6ff 48%, #f4f9ff 100%);
+    }
+
+    .aura-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(75px);
+      opacity: 0.65;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .aura-orb-1 {
+      width: 46vw;
+      height: 46vw;
+      max-width: 640px;
+      max-height: 640px;
+      top: -12%;
+      left: -8%;
+      background: radial-gradient(circle, rgba(125, 211, 252, 0.58), rgba(186, 230, 253, 0.12));
+      animation: floatOrb1 18s ease-in-out infinite alternate;
+    }
+
+    .aura-orb-2 {
+      width: 42vw;
+      height: 42vw;
+      max-width: 580px;
+      max-height: 580px;
+      top: 10%;
+      right: -10%;
+      background: radial-gradient(circle, rgba(165, 180, 252, 0.45), rgba(196, 181, 253, 0.1));
+      animation: floatOrb2 22s ease-in-out infinite alternate;
+    }
+
+    .aura-orb-3 {
+      width: 44vw;
+      height: 44vw;
+      max-width: 600px;
+      max-height: 600px;
+      bottom: -15%;
+      left: 30%;
+      background: radial-gradient(circle, rgba(103, 232, 249, 0.42), rgba(186, 230, 253, 0.08));
+      animation: floatOrb3 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrb1 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(60px, 45px) scale(1.1); }
+    }
+    @keyframes floatOrb2 {
+      0% { transform: translate(0, 0) scale(1.05); }
+      100% { transform: translate(-55px, 50px) scale(0.95); }
+    }
+    @keyframes floatOrb3 {
+      0% { transform: translate(0, 0) scale(0.95); }
+      100% { transform: translate(40px, -45px) scale(1.08); }
+    }
+
+    /* Hydrogen Liquid Glass Core Surface */
+    .liquid-glass {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border-radius: 30px;
+      border-top: 1.5px solid var(--glass-border-light);
+      border-left: 1.5px solid var(--glass-border-light);
+      border-right: 1.5px solid var(--glass-border-soft);
+      border-bottom: 1.5px solid var(--glass-border-soft);
+      box-shadow: var(--glass-shadow), var(--glass-inset);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.3s ease;
+    }
+
+    .liquid-glass-strong {
+      position: relative;
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(32px) saturate(200%);
+      -webkit-backdrop-filter: blur(32px) saturate(200%);
+      border-radius: 32px;
+      border-top: 1.5px solid rgba(255, 255, 255, 0.98);
+      border-left: 1.5px solid rgba(255, 255, 255, 0.95);
+      border-right: 1.5px solid rgba(186, 214, 255, 0.55);
+      border-bottom: 1.5px solid rgba(186, 214, 255, 0.55);
+      box-shadow: var(--glass-shadow), var(--glass-inset);
+    }
+
+    .liquid-glass-pill {
+      position: relative;
+      background: rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      border-radius: 9999px;
+      border-top: 1.5px solid rgba(255, 255, 255, 0.95);
+      border-left: 1.5px solid rgba(255, 255, 255, 0.92);
+      border-right: 1.5px solid rgba(186, 214, 255, 0.5);
+      border-bottom: 1.5px solid rgba(186, 214, 255, 0.5);
+      box-shadow: 0 10px 26px -10px rgba(37, 99, 235, 0.16), inset 0 2px 3px rgba(255, 255, 255, 0.95);
+      transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .liquid-glass-pill:hover {
+      background: rgba(255, 255, 255, 0.85);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px -10px rgba(37, 99, 235, 0.24), inset 0 2px 4px rgba(255, 255, 255, 1);
+    }
+
+    /* Interactive Specular Shine Sweep */
+    .gloss-card {
+      overflow: hidden;
+    }
+
+    .gloss-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 30%),
+        rgba(255, 255, 255, 0.52),
+        transparent 60%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .gloss-card:hover::before {
+      opacity: 1;
+    }
+
+    .gloss-card::after {
+      content: '';
+      position: absolute;
+      top: -120%;
+      left: -60%;
+      width: 65%;
+      height: 300%;
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.08) 38%,
+        rgba(255, 255, 255, 0.65) 50%,
+        rgba(255, 255, 255, 0.08) 62%,
+        transparent 100%
+      );
+      transform: rotate(22deg) translateX(-120%);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .gloss-card:hover::after {
+      transform: rotate(22deg) translateX(340%);
+    }
+
+    .gloss-card:hover {
+      transform: translateY(-7px) scale(1.012);
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: var(--glass-shadow-hover), inset 0 2px 4px rgba(255, 255, 255, 1), inset 0 -2px 10px rgba(125, 211, 252, 0.25);
+    }
+
+    /* Glossy Primary CTA Button */
+    .btn-liquid-primary {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 52%, #4f46e5 100%);
+      color: #ffffff;
+      border-radius: 9999px;
+      border-top: 1.5px solid rgba(255, 255, 255, 0.65);
+      border-left: 1.5px solid rgba(255, 255, 255, 0.45);
+      box-shadow:
+        0 14px 30px -8px rgba(37, 99, 235, 0.45),
+        inset 0 2px 3px rgba(255, 255, 255, 0.55),
+        inset 0 -3px 8px rgba(15, 23, 42, 0.18);
+      transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-liquid-primary::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 80%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-24deg);
+      transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-liquid-primary:hover::after {
+      left: 140%;
+    }
+
+    .btn-liquid-primary:hover {
+      transform: translateY(-2px) scale(1.015);
+      box-shadow:
+        0 20px 36px -8px rgba(37, 99, 235, 0.55),
+        inset 0 2px 4px rgba(255, 255, 255, 0.72);
+    }
+
+    .btn-liquid-primary:active {
+      transform: translateY(0) scale(0.985);
+    }
+
+    /* Glossy Secondary Button */
+    .btn-liquid-secondary {
+      position: relative;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.72);
+      color: #0f172a;
+      border-radius: 9999px;
+      border-top: 1.5px solid rgba(255, 255, 255, 0.98);
+      border-left: 1.5px solid rgba(255, 255, 255, 0.92);
+      border-right: 1.5px solid rgba(186, 214, 255, 0.6);
+      border-bottom: 1.5px solid rgba(186, 214, 255, 0.6);
+      box-shadow:
+        0 10px 24px -8px rgba(37, 99, 235, 0.16),
+        inset 0 2px 3px rgba(255, 255, 255, 0.95);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-liquid-secondary:hover {
+      background: rgba(255, 255, 255, 0.94);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px -10px rgba(37, 99, 235, 0.24), inset 0 2px 4px #ffffff;
+    }
+
+    /* Glass Input Fields */
+    .glass-input {
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(186, 214, 255, 0.65);
+      border-radius: 18px;
+      box-shadow: inset 0 2px 4px rgba(148, 163, 184, 0.08), 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: all 0.25s ease;
+      color: #0f172a;
+    }
+
+    .glass-input:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.92);
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.18), inset 0 1px 2px rgba(255, 255, 255, 1);
+    }
+
+    /* Shimmer Loading Overlay for AI Images */
+    .shimmer-wave {
+      background: linear-gradient(
+        110deg,
+        rgba(255, 255, 255, 0.0) 20%,
+        rgba(255, 255, 255, 0.72) 50%,
+        rgba(255, 255, 255, 0.0) 80%
+      );
+      background-size: 220% 100%;
+      animation: shimmerSlide 1.8s infinite linear;
+    }
+
+    @keyframes shimmerSlide {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* View Transitions */
+    .view-enter {
+      animation: viewFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes viewFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Badge Pulse */
+    @keyframes badgePop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.38); }
+      100% { transform: scale(1); }
+    }
+
+    .badge-pop {
+      animation: badgePop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 9px;
+      height: 9px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(241, 245, 249, 0.6);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(56, 189, 248, 0.65);
+    }
+  </style>
+</head>
+<body class="selection:bg-sky-200 selection:text-slate-900">
+  <!-- Ambient Floating Liquid Background -->
+  <div class="liquid-bg" aria-hidden="true">
+    <div class="aura-orb aura-orb-1"></div>
+    <div class="aura-orb aura-orb-2"></div>
+    <div class="aura-orb aura-orb-3"></div>
+  </div>
+
+  <!-- Floating Liquid-Glass Top Navigation Bar -->
+  <header class="sticky top-3 z-40 px-3 sm:px-6 pt-1">
+    <nav class="max-w-7xl mx-auto liquid-glass-strong rounded-[28px] px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <button onclick="navigateTo('store')" class="flex items-center gap-3 group text-left focus:outline-none">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-400 via-blue-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-400/30 border border-white/60 group-hover:scale-105 transition-transform duration-300">
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="5.5" cy="17.5" r="3.5" />
+            <circle cx="18.5" cy="17.5" r="3.5" />
+            <path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2z" fill="currentColor" />
+            <path d="M12 17.5V14l-3-3 4-3 2 3h2" />
+          </svg>
+        </div>
+        <div>
+          <div class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 leading-none">
+            AeroGlass <span class="bg-gradient-to-r from-sky-500 to-indigo-600 bg-clip-text text-transparent">Moto</span>
+          </div>
+          <div class="text-[11px] font-semibold tracking-wide text-slate-500 uppercase mt-0.5 hidden sm:block">
+            Hydrogen Liquid Glass Gear
+          </div>
+        </div>
+      </button>
+
+      <!-- Navigation Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="nav-store" onclick="navigateTo('store')" class="liquid-glass-pill px-4 py-2.5 text-sm font-semibold text-slate-800 flex items-center gap-2">
+          <svg class="w-4 h-4 text-sky-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V20a1 1 0 001 1h12a1 1 0 001-1V9.5" />
+          </svg>
+          <span>Store</span>
+        </button>
+
+        <button id="nav-orders" onclick="navigateTo('orders')" class="liquid-glass-pill px-4 py-2.5 text-sm font-semibold text-slate-800 flex items-center gap-2">
+          <svg class="w-4 h-4 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+          </svg>
+          <span class="hidden sm:inline">My Orders</span>
+          <span id="orders-count-badge" class="min-w-[22px] h-[22px] px-1.5 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center border border-white">0</span>
+        </button>
+
+        <button onclick="openCartDrawer()" class="btn-liquid-primary px-4 sm:px-5 py-2.5 text-sm font-bold flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span class="hidden xs:inline sm:inline">Cart</span>
+          <span id="cart-count-badge" class="min-w-[22px] h-[22px] px-1.5 rounded-full bg-white text-blue-600 text-xs font-extrabold flex items-center justify-center shadow-sm">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Application Container -->
+  <main id="app-root" class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-20 min-h-[78vh]">
+    <!-- Dynamic Views Rendered Here -->
+  </main>
+
+  <!-- Minimal Liquid-Glass Footer -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 pb-10">
+    <div class="liquid-glass rounded-[28px] px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-600">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]"></span>
+        <span class="font-semibold text-slate-800">AeroGlass Moto</span>
+        <span class="text-slate-400">•</span>
+        <span>Hydrogen Liquid Glass Edition</span>
+      </div>
+      <div class="text-xs sm:text-sm text-slate-500">
+        Demo E-Commerce Experience • Studio AI Product Photography
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Shopping Cart Drawer -->
+  <div id="cart-backdrop" onclick="closeCartDrawer()" class="fixed inset-0 bg-slate-900/20 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
+  <aside id="cart-drawer" class="fixed top-3 right-3 bottom-3 w-[calc(100%-1.5rem)] max-w-md z-50 liquid-glass-strong rounded-[34px] flex flex-col translate-x-[120%] transition-transform duration-400 ease-out overflow-hidden">
+    <!-- Cart Header -->
+    <div class="px-6 py-5 border-b border-white/70 flex items-center justify-between">
+      <div>
+        <h2 class="text-xl font-extrabold text-slate-900">Your Cart</h2>
+        <p id="cart-drawer-subtitle" class="text-xs font-medium text-slate-500 mt-0.5">0 items selected</p>
+      </div>
+      <button onclick="closeCartDrawer()" class="liquid-glass-pill w-10 h-10 flex items-center justify-center text-slate-700 hover:text-slate-950" aria-label="Close Cart">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Cart Items List -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto px-5 py-4 space-y-3.5">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Cart Footer -->
+    <div id="cart-footer" class="px-6 py-5 border-t border-white/70 bg-white/40 space-y-3.5">
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-slate-600">
+          <span>Subtotal</span>
+          <span id="cart-subtotal" class="font-semibold text-slate-800">Rs. 0</span>
+        </div>
+        <div class="flex justify-between text-slate-600">
+          <span>Express Shipping</span>
+          <span id="cart-shipping" class="font-semibold text-emerald-600">Free</span>
+        </div>
+        <div class="flex justify-between text-base font-extrabold text-slate-900 pt-2 border-t border-slate-200/70">
+          <span>Total</span>
+          <span id="cart-total">Rs. 0</span>
+        </div>
+      </div>
+      <button onclick="proceedToCheckoutFromCart()" class="btn-liquid-primary w-full py-3.5 text-sm font-bold flex items-center justify-center gap-2">
+        <span>Proceed to Checkout</span>
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Glossy Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2.5 pointer-events-none max-w-sm w-[calc(100%-2.5rem)]"></div>
+
+  <!-- Application Script -->
+  <script>
+    // =========================================================================
+    // 1. PRODUCT CATALOG & CUSTOM INLINE SVG FALLBACK ILLUSTRATIONS
+    // =========================================================================
+    const SVG_FALLBACKS = {
+      helmet: `
+        <svg viewBox="0 0 320 240" class="w-full h-full object-contain drop-shadow-xl" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="hShell" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="55%" stop-color="#e2eeff"/>
+              <stop offset="100%" stop-color="#bfdbfe"/>
+            </linearGradient>
+            <linearGradient id="hVisor" x1="0%" y1="0%" x2="100%" y2="80%">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="50%" stop-color="#1d4ed8"/>
+              <stop offset="100%" stop-color="#0f172a"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="160" cy="208" rx="95" ry="14" fill="rgba(59,130,246,0.14)"/>
+          <path d="M68 148 C65 78, 122 36, 185 42 C238 47, 266 86, 264 134 C262 168, 240 190, 200 194 L104 192 C78 190, 69 170, 68 148 Z" fill="url(#hShell)" stroke="#ffffff" stroke-width="3"/>
+          <path d="M168 86 C214 82, 250 96, 258 124 C252 146, 224 156, 178 152 C164 150, 158 134, 159 114 C160 98, 162 87, 168 86 Z" fill="url(#hVisor)" stroke="#e0f2fe" stroke-width="2"/>
+          <path d="M174 96 C204 94, 228 102, 240 114" stroke="rgba(255,255,255,0.75)" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <path d="M96 154 C118 164, 152 168, 198 166" stroke="#93c5fd" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <circle cx="132" cy="136" r="14" fill="#dbeafe" stroke="#ffffff" stroke-width="2.5"/>
+          <circle cx="132" cy="136" r="6" fill="#38bdf8"/>
+        </svg>`,
+      headlight: `
+        <svg viewBox="0 0 320 240" class="w-full h-full object-contain drop-shadow-xl" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="haloGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#e0f2fe"/>
+              <stop offset="65%" stop-color="#38bdf8" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="cncMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f8fafc"/>
+              <stop offset="50%" stop-color="#cbd5e1"/>
+              <stop offset="100%" stop-color="#64748b"/>
+            </linearGradient>
+          </defs>
+          <circle cx="160" cy="118" r="92" fill="url(#haloGlow)"/>
+          <circle cx="160" cy="118" r="74" fill="url(#cncMetal)" stroke="#ffffff" stroke-width="3"/>
+          <circle cx="160" cy="118" r="62" fill="#0f172a" stroke="#7dd3fc" stroke-width="4.5"/>
+          <circle cx="160" cy="96" r="22" fill="#38bdf8" opacity="0.28"/>
+          <circle cx="160" cy="96" r="15" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2.5"/>
+          <rect x="132" y="132" width="56" height="22" rx="11" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <circle cx="146" cy="143" r="5" fill="#7dd3fc"/>
+          <circle cx="174" cy="143" r="5" fill="#7dd3fc"/>
+        </svg>`,
+      gloves: `
+        <svg viewBox="0 0 320 240" class="w-full h-full object-contain drop-shadow-xl" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="gloveBody" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="60%" stop-color="#e2e8f0"/>
+              <stop offset="100%" stop-color="#94a3b8"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="160" cy="212" rx="82" ry="12" fill="rgba(59,130,246,0.14)"/>
+          <path d="M114 196 L112 114 C112 104, 124 104, 126 114 L126 70 C126 58, 142 58, 142 70 L142 108 L146 58 C146 46, 162 46, 162 58 L162 106 L168 62 C168 50, 184 50, 184 62 L184 110 L190 76 C190 66, 204 66, 204 76 L202 152 C202 178, 190 196, 172 198 L124 198 Z" fill="url(#gloveBody)" stroke="#ffffff" stroke-width="3"/>
+          <rect x="118" y="114" width="80" height="18" rx="9" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+          <circle cx="134" cy="123" r="4" fill="#38bdf8"/>
+          <circle cx="158" cy="123" r="4" fill="#38bdf8"/>
+          <circle cx="182" cy="123" r="4" fill="#38bdf8"/>
+          <rect x="116" y="172" width="76" height="14" rx="7" fill="#2563eb" opacity="0.85"/>
+        </svg>`,
+      mount: `
+        <svg viewBox="0 0 320 240" class="w-full h-full object-contain drop-shadow-xl" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="aluGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f8fafc"/>
+              <stop offset="50%" stop-color="#cbd5e1"/>
+              <stop offset="100%" stop-color="#475569"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="160" cy="212" rx="74" ry="11" fill="rgba(59,130,246,0.14)"/>
+          <rect x="148" y="152" width="24" height="48" rx="10" fill="url(#aluGrad)" stroke="#ffffff" stroke-width="2"/>
+          <circle cx="160" cy="196" r="14" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/>
+          <rect x="108" y="42" width="104" height="126" rx="22" fill="url(#aluGrad)" stroke="#ffffff" stroke-width="3"/>
+          <rect x="122" y="56" width="76" height="98" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+          <circle cx="160" cy="105" r="18" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/>
+          <circle cx="160" cy="105" r="7" fill="#38bdf8"/>
+          <rect x="94" y="88" width="18" height="34" rx="6" fill="#2563eb"/>
+          <rect x="208" y="88" width="18" height="34" rx="6" fill="#2563eb"/>
+        </svg>`,
+      lock: `
+        <svg viewBox="0 0 320 240" class="w-full h-full object-contain drop-shadow-xl" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="steelBody" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="50%" stop-color="#dbeafe"/>
+              <stop offset="100%" stop-color="#60a5fa"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="160" cy="210" rx="80" ry="12" fill="rgba(59,130,246,0.14)"/>
+          <path d="M98 92 C98 58, 128 46, 166 46 C206 46, 226 68, 226 102 L226 164 C226 184, 210 194, 188 194 L126 194 C106 194, 98 180, 98 162 Z" fill="url(#steelBody)" stroke="#ffffff" stroke-width="3"/>
+          <path d="M98 118 L170 118 C180 118, 184 124, 184 132 C184 140, 180 146, 170 146 L98 146 Z" fill="#0f172a"/>
+          <circle cx="172" cy="86" r="18" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
+          <circle cx="172" cy="86" r="6" fill="#38bdf8"/>
+          <path d="M236 74 C248 86, 248 106, 236 118" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <path d="M248 64 C264 82, 264 110, 248 128" stroke="#60a5fa" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+        </svg>`
+    };
+
+    const PRODUCTS = [
+      {
+        id: 'aerocarbon-helmet',
+        name: 'AeroCarbon Pro Helmet',
+        category: 'Helmets',
+        price: 18500,
+        rating: 4.9,
+        reviews: 128,
+        stock: 'In Stock',
+        svgKey: 'helmet',
+        variants: ['Pearl White', 'Arctic Silver', 'Midnight Chrome'],
+        shortDesc: 'Full-face aerodynamic carbon-composite motorcycle helmet with ice-blue mirror visor.',
+        description: 'Engineered in a wind tunnel for whisper-quiet high-speed stability. The AeroCarbon Pro pairs an ultra-lightweight tri-composite carbon shell with an optically clear ice-blue mirror visor, dual-channel liquid airflow vents, and removable antimicrobial plush liners.',
+        specs: [
+          { label: 'Shell', value: '3K Carbon Composite' },
+          { label: 'Weight', value: '1,320g Ultra-Light' },
+          { label: 'Certification', value: 'ECE 22.06 & DOT' },
+          { label: 'Visor', value: 'Pinlock Anti-Fog' }
+        ],
+        aiPrompt: 'Luxury studio product photography of a futuristic full-face aerodynamic carbon-composite motorcycle helmet in pearlescent white with an iridescent ice-blue mirror visor, floating subtly on a clean bright white and soft sky-blue studio background, crisp softbox specular reflections, ultra-sharp commercial e-commerce photo, no text'
+      },
+      {
+        id: 'lumenx-headlight',
+        name: 'LumenX Bi-LED Projector Headlight',
+        category: 'Lighting',
+        price: 7800,
+        rating: 4.8,
+        reviews: 94,
+        stock: 'In Stock',
+        svgKey: 'headlight',
+        variants: ['Ice White Halo', 'Cyan Pulse DRL', 'Pure Silver CNC'],
+        shortDesc: 'CNC-housed ultra-bright dual-beam LED headlight with crystal halo DRL ring.',
+        description: 'Transform night rides with 6,800 lumens of razor-sharp cutoff illumination. Housed in precision-milled aerospace aluminum with IP68 waterproofing, the LumenX features a signature ice-blue crystalline Halo DRL ring and plug-and-play universal mounting.',
+        specs: [
+          { label: 'Output', value: '6,800 Lumens Bi-LED' },
+          { label: 'Color Temp', value: '6000K Crystal White' },
+          { label: 'Protection', value: 'IP68 Waterproof' },
+          { label: 'Housing', value: 'CNC 6061 Aluminum' }
+        ],
+        aiPrompt: 'Luxury studio commercial product photography of a sleek round CNC aluminum motorcycle Bi-LED projector headlight with a glowing ice-blue crystal halo DRL ring, bright clean white and pale blue studio backdrop, glossy glass lens reflections, minimalist high-end e-commerce photo, no text'
+      },
+      {
+        id: 'apexgrip-gloves',
+        name: 'ApexGrip Armored Riding Gloves',
+        category: 'Riding Gear',
+        price: 4950,
+        rating: 4.9,
+        reviews: 162,
+        stock: 'In Stock',
+        svgKey: 'gloves',
+        variants: ['Glacier White', 'Silver Carbon', 'Stealth Slate'],
+        shortDesc: 'Breathable leather and 3D mesh motorcycle gloves with gloss carbon knuckle armor.',
+        description: 'Built for precision throttle control and all-season comfort. ApexGrip combines perforated full-grain leather, glossy molded carbon-fiber knuckle protectors, silicone palm traction strips, and capacitive touchscreen fingertips.',
+        specs: [
+          { label: 'Armor', value: 'Gloss Carbon Knuckles' },
+          { label: 'Material', value: 'Perforated Leather' },
+          { label: 'Touchscreen', value: 'Dual-Finger Ready' },
+          { label: 'Closure', value: 'Micro-Lock Wrist' }
+        ],
+        aiPrompt: 'Luxury studio commercial product photography of a pair of modern white and silver leather motorcycle riding gloves with glossy carbon fiber knuckle protectors and subtle sky-blue accents, clean bright white and icy blue studio lighting, crisp soft shadow, ultra-detailed e-commerce photo, no text'
+      },
+      {
+        id: 'titanmount-holder',
+        name: 'TitanMount Vibration-Free Phone Holder',
+        category: 'Mounts & Tech',
+        price: 3600,
+        rating: 4.7,
+        reviews: 83,
+        stock: 'In Stock',
+        svgKey: 'mount',
+        variants: ['Anodized Silver', 'Frost Titanium', 'Graphite Chrome'],
+        shortDesc: 'Aerospace aluminum handlebar phone mount with anti-shock damper and quick-lock.',
+        description: 'Protect your smartphone camera from high-frequency engine vibrations. TitanMount integrates a 4-point silicone vibration dampener inside a CNC-machined billet aluminum frame with one-handed 0.5-second quick-lock clamping.',
+        specs: [
+          { label: 'Damping', value: '4-Axis Anti-Shock' },
+          { label: 'Fitment', value: '4.7" – 7.0" Phones' },
+          { label: 'Rotation', value: '360° Ball Joint' },
+          { label: 'Build', value: 'Billet Aluminum' }
+        ],
+        aiPrompt: 'Luxury studio commercial product photography of a precision CNC anodized silver aluminum motorcycle handlebar smartphone mount with blue anti-vibration damper accents, bright clean white and soft sky-blue studio background, glossy metallic reflections, minimalist e-commerce photo, no text'
+      },
+      {
+        id: 'hydroshield-lock',
+        name: 'HydroShield Smart Alarm Disc Lock',
+        category: 'Security',
+        price: 5400,
+        rating: 4.8,
+        reviews: 71,
+        stock: 'In Stock',
+        svgKey: 'lock',
+        variants: ['Brushed Chrome', 'Pearl Frost', 'Cobalt Steel'],
+        shortDesc: 'Waterproof stainless steel brake disc lock with 110dB 3D motion-sensing alarm.',
+        description: 'Uncompromising bike security in a pocket-sized sculptural shell. Hardened 304 stainless steel resists cutting and prying, while the sealed 110dB smart accelerometer siren triggers instantly on any unauthorized tilt or shock.',
+        specs: [
+          { label: 'Alarm', value: '110dB Smart Siren' },
+          { label: 'Pin Size', value: '7mm Hardened Steel' },
+          { label: 'Weatherproof', value: 'IP67 Sealed Core' },
+          { label: 'Battery', value: '12-Month Lithium' }
+        ],
+        aiPrompt: 'Luxury studio commercial product photography of a modern brushed chrome and pearl-white stainless steel motorcycle brake disc lock with a glowing ice-blue LED alarm indicator, bright clean white and light blue studio background, crisp specular highlights, high-end e-commerce photo, no text'
+      }
+    ];
+
+    const CATEGORIES = ['All', 'Helmets', 'Lighting', 'Riding Gear', 'Mounts & Tech', 'Security'];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEYS = {
+      CART: 'aeroglass_moto_cart_v1',
+      ORDERS: 'aeroglass_moto_orders_v1'
+    };
+
+    const state = {
+      currentView: 'store', // 'store' | 'detail' | 'checkout' | 'confirmation' | 'orders'
+      selectedCategory: 'All',
+      activeProductId: null,
+      detailVariant: null,
+      detailQty: 1,
+      cart: [],
+      checkoutMode: 'cart', // 'cart' | 'buyNow'
+      buyNowItem: null,
+      orders: [],
+      lastOrder: null,
+      imageCache: {}, // { [productId]: { status: 'loading'|'ready'|'fallback', url: string|null } }
+    };
+
+    function loadPersistedState() {
+      try {
+        const savedCart = localStorage.getItem(STORAGE_KEYS.CART);
+        if (savedCart) state.cart = JSON.parse(savedCart);
+      } catch (e) {
+        state.cart = [];
+      }
+      try {
+        const savedOrders = localStorage.getItem(STORAGE_KEYS.ORDERS);
+        if (savedOrders) state.orders = JSON.parse(savedOrders);
+      } catch (e) {
+        state.orders = [];
+      }
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(state.cart));
+      } catch (e) {}
+      updateHeaderBadges();
+    }
+
+    function saveOrders() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(state.orders));
+      } catch (e) {}
+      updateHeaderBadges();
+    }
+
+    function formatPKR(amount) {
+      return 'Rs. ' + Number(amount).toLocaleString('en-PK');
+    }
+
+    function getProductById(id) {
+      return PRODUCTS.find(p => p.id === id) || PRODUCTS[0];
+    }
+
+    // =========================================================================
+    // 3. GEMINI API STUDIO IMAGE GENERATION (WITH EXPONENTIAL BACKOFF & CACHE)
+    // =========================================================================
+    async function generateProductImage(product, forceRegenerate = false) {
+      if (!forceRegenerate && state.imageCache[product.id]?.status === 'ready') {
+        return;
+      }
+
+      state.imageCache[product.id] = { status: 'loading', url: null };
+      refreshProductImageSlots(product.id);
+
+      const apiKey = ""; // Provided automatically at runtime
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-image:generateContent?key=${apiKey}`;
+
+      const payload = {
+        contents: [{
+          parts: [{ text: product.aiPrompt }]
+        }],
+        generationConfig: {
+          responseModalities: ['TEXT', 'IMAGE']
+        }
+      };
+
+      const maxRetries = 4;
+      let delay = 1000;
+
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+
+          const result = await response.json();
+          const part = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+          const base64Data = part?.inlineData?.data;
+          const mimeType = part?.inlineData?.mimeType || 'image/png';
+
+          if (base64Data) {
+            state.imageCache[product.id] = {
+              status: 'ready',
+              url: `data:${mimeType};base64,${base64Data}`
+            };
+            refreshProductImageSlots(product.id);
+            return;
+          } else {
+            throw new Error('No image data returned');
+          }
+        } catch (err) {
+          if (attempt < maxRetries) {
+            await new Promise(resolve => setTimeout(resolve, delay));
+            delay *= 2;
+          } else {
+            state.imageCache[product.id] = { status: 'fallback', url: null };
+            refreshProductImageSlots(product.id);
+          }
+        }
+      }
+    }
+
+    function startStaggeredImageGeneration() {
+      PRODUCTS.forEach((product, index) => {
+        state.imageCache[product.id] = { status: 'loading', url: null };
+        setTimeout(() => {
+          generateProductImage(product, false);
+        }, index * 450);
+      });
+    }
+
+    function renderProductVisualHTML(product, sizeClass = 'h-56', showBadge = true) {
+      const cache = state.imageCache[product.id] || { status: 'fallback', url: null };
+      const isReady = cache.status === 'ready' && cache.url;
+      const isLoading = cache.status === 'loading';
+
+      return `
+        <div data-product-img-slot="${product.id}" class="relative w-full ${sizeClass} rounded-[24px] bg-gradient-to-br from-white/90 via-sky-50/75 to-indigo-50/70 border border-white/90 overflow-hidden flex items-center justify-center p-4 shadow-inner">
+          ${isReady ? `
+            <img src="${cache.url}" alt="${product.name}" class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105 rounded-2xl" />
+          ` : `
+            <div class="w-full h-full flex items-center justify-center p-2 transition-transform duration-500 group-hover:scale-105">
+              ${SVG_FALLBACKS[product.svgKey]}
+            </div>
+          `}
+          ${isLoading ? `
+            <div class="absolute inset-0 shimmer-wave pointer-events-none"></div>
+            ${showBadge ? `
+              <div class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-white/80 backdrop-blur-md border border-white text-[10px] font-bold text-sky-700 flex items-center gap-1.5 shadow-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-sky-500 animate-ping"></span>
+                <span>Rendering Studio AI...</span>
+              </div>
+            ` : ''}
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderThumbnailHTML(product, sizeClasses = 'w-16 h-16') {
+      const cache = state.imageCache[product.id];
+      const isReady = cache?.status === 'ready' && cache?.url;
+      return `
+        <div data-product-thumb-slot="${product.id}" class="${sizeClasses} shrink-0 rounded-2xl bg-gradient-to-br from-white to-sky-50 border border-white shadow-sm overflow-hidden flex items-center justify-center p-1.5">
+          ${isReady
+            ? `<img src="${cache.url}" alt="${product.name}" class="w-full h-full object-contain rounded-xl" />`
+            : `<div class="w-full h-full flex items-center justify-center">${SVG_FALLBACKS[product.svgKey]}</div>`
+          }
+        </div>
+      `;
+    }
+
+    function refreshProductImageSlots(productId) {
+      const product = getProductById(productId);
+      const cache = state.imageCache[productId] || { status: 'fallback', url: null };
+      const isReady = cache.status === 'ready' && cache.url;
+      const isLoading = cache.status === 'loading';
+
+      // Update main image slots
+      document.querySelectorAll(`[data-product-img-slot="${productId}"]`).forEach(slot => {
+        const isDetail = slot.dataset.isDetail === 'true';
+        slot.innerHTML = `
+          ${isReady ? `
+            <img src="${cache.url}" alt="${product.name}" class="w-full h-full object-contain transition-transform duration-500 ${isDetail ? 'hover:scale-105' : 'group-hover:scale-105'} rounded-2xl" />
+          ` : `
+            <div class="w-full h-full flex items-center justify-center p-2 transition-transform duration-500 group-hover:scale-105">
+              ${SVG_FALLBACKS[product.svgKey]}
+            </div>
+          `}
+          ${isLoading ? `
+            <div class="absolute inset-0 shimmer-wave pointer-events-none"></div>
+            <div class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-white/80 backdrop-blur-md border border-white text-[10px] font-bold text-sky-700 flex items-center gap-1.5 shadow-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-sky-500 animate-ping"></span>
+              <span>Rendering Studio AI...</span>
+            </div>
+          ` : ''}
+        `;
+      });
+
+      // Update thumbnail slots
+      document.querySelectorAll(`[data-product-thumb-slot="${productId}"]`).forEach(slot => {
+        slot.innerHTML = isReady
+          ? `<img src="${cache.url}" alt="${product.name}" class="w-full h-full object-contain rounded-xl" />`
+          : `<div class="w-full h-full flex items-center justify-center">${SVG_FALLBACKS[product.svgKey]}</div>`;
+      });
+    }
+
+    // =========================================================================
+    // 4. TOAST NOTIFICATIONS & HEADER BADGES
+    // =========================================================================
+    function showToast(title, message = '', type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const accent = type === 'success'
+        ? 'bg-emerald-500'
+        : type === 'error'
+          ? 'bg-rose-500'
+          : 'bg-sky-500';
+
+      toast.className = 'pointer-events-auto liquid-glass-strong rounded-2xl px-4 py-3.5 flex items-start gap-3 shadow-xl transform translate-y-4 opacity-0 transition-all duration-300';
+      toast.innerHTML = `
+        <div class="w-2.5 h-2.5 rounded-full ${accent} mt-1.5 shrink-0 shadow-sm"></div>
+        <div class="flex-1 min-w-0">
+          <div class="text-sm font-bold text-slate-900">${title}</div>
+          ${message ? `<div class="text-xs text-slate-600 mt-0.5">${message}</div>` : ''}
+        </div>
+      `;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function updateHeaderBadges(pulseCart = false) {
+      const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      const cartBadge = document.getElementById('cart-count-badge');
+      const ordersBadge = document.getElementById('orders-count-badge');
+
+      if (cartBadge) {
+        cartBadge.textContent = totalItems;
+        if (pulseCart) {
+          cartBadge.classList.remove('badge-pop');
+          void cartBadge.offsetWidth;
+          cartBadge.classList.add('badge-pop');
+        }
+      }
+      if (ordersBadge) {
+        ordersBadge.textContent = state.orders.length;
+      }
+
+      // Highlight active nav tab
+      const navStore = document.getElementById('nav-store');
+      const navOrders = document.getElementById('nav-orders');
+      if (navStore && navOrders) {
+        navStore.classList.toggle('ring-2', state.currentView === 'store' || state.currentView === 'detail');
+        navStore.classList.toggle('ring-sky-400/60', state.currentView === 'store' || state.currentView === 'detail');
+        navOrders.classList.toggle('ring-2', state.currentView === 'orders');
+        navOrders.classList.toggle('ring-indigo-400/60', state.currentView === 'orders');
+      }
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION & VIEW ROUTER
+    // =========================================================================
+    function navigateTo(view, payload = null) {
+      state.currentView = view;
+
+      if (view === 'detail' && payload) {
+        const product = getProductById(payload);
+        state.activeProductId = product.id;
+        state.detailVariant = product.variants[0];
+        state.detailQty = 1;
+      }
+
+      renderCurrentView();
+      updateHeaderBadges();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCurrentView() {
+      const root = document.getElementById('app-root');
+      if (state.currentView === 'store') {
+        root.innerHTML = renderStoreView();
+      } else if (state.currentView === 'detail') {
+        root.innerHTML = renderProductDetailView();
+      } else if (state.currentView === 'checkout') {
+        root.innerHTML = renderCheckoutView();
+      } else if (state.currentView === 'confirmation') {
+        root.innerHTML = renderConfirmationView();
+      } else if (state.currentView === 'orders') {
+        root.innerHTML = renderOrdersView();
+      }
+      attachGlossMouseTracking();
+    }
+
+    // Subtle mouse-tracking specular highlight for all .gloss-card elements
+    function attachGlossMouseTracking() {
+      document.querySelectorAll('.gloss-card').forEach(card => {
+        card.addEventListener('mousemove', e => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        });
+      });
+    }
+
+    // =========================================================================
+    // 6. VIEW 1: STOREFRONT (HERO + FILTERS + 5 PRODUCT CARDS)
+    // =========================================================================
+    function setCategory(cat) {
+      state.selectedCategory = cat;
+      renderCurrentView();
+    }
+
+    function renderStoreView() {
+      const filtered = state.selectedCategory === 'All'
+        ? PRODUCTS
+        : PRODUCTS.filter(p => p.category === state.selectedCategory);
+
+      return `
+        <div class="view-enter space-y-10">
+          <!-- Compact Liquid-Glass Hero -->
+          <section class="liquid-glass-strong gloss-card rounded-[38px] p-6 sm:p-10 lg:p-12 overflow-hidden">
+            <div class="relative z-10 grid lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-7 space-y-5">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-white shadow-sm text-xs font-bold text-sky-700 tracking-wide uppercase">
+                  <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                  2026 Hydrogen Liquid Glass Collection
+                </div>
+                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.12]">
+                  Next-Gen Moto Gear.<br/>
+                  <span class="bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 bg-clip-text text-transparent">Sculpted in Light.</span>
+                </h1>
+                <p class="text-slate-600 text-base sm:text-lg max-w-xl leading-relaxed">
+                  Precision-engineered helmets, Bi-LED optics, carbon armor, and smart security—curated for riders who demand aerodynamic beauty and uncompromised performance.
+                </p>
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                  <a href="#collection" class="btn-liquid-primary px-7 py-3.5 text-sm font-bold inline-flex items-center gap-2">
+                    <span>Shop Collection</span>
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </a>
+                  <button onclick="navigateTo('orders')" class="btn-liquid-secondary px-6 py-3.5 text-sm font-bold inline-flex items-center gap-2">
+                    <span>Track My Orders</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Floating Stat Glass Pills -->
+              <div class="lg:col-span-5 grid grid-cols-2 gap-3.5">
+                <div class="liquid-glass rounded-[26px] p-4 sm:p-5">
+                  <div class="text-2xl sm:text-3xl font-extrabold text-slate-900">5</div>
+                  <div class="text-xs font-semibold text-slate-500 mt-1">Flagship Accessories</div>
+                </div>
+                <div class="liquid-glass rounded-[26px] p-4 sm:p-5">
+                  <div class="text-2xl sm:text-3xl font-extrabold text-sky-600">4.9★</div>
+                  <div class="text-xs font-semibold text-slate-500 mt-1">Rider Rated Quality</div>
+                </div>
+                <div class="liquid-glass rounded-[26px] p-4 sm:p-5">
+                  <div class="text-2xl sm:text-3xl font-extrabold text-indigo-600">Free</div>
+                  <div class="text-xs font-semibold text-slate-500 mt-1">Express Delivery</div>
+                </div>
+                <div class="liquid-glass rounded-[26px] p-4 sm:p-5">
+                  <div class="text-2xl sm:text-3xl font-extrabold text-emerald-600">100%</div>
+                  <div class="text-xs font-semibold text-slate-500 mt-1">Certified Moto Gear</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Category Filter Bar -->
+          <section id="collection" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Featured Accessories</h2>
+                <p class="text-sm text-slate-500 mt-0.5">Click any product to explore specs, finishes, and instant checkout.</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${CATEGORIES.map(cat => {
+                  const active = state.selectedCategory === cat;
+                  return `
+                    <button onclick="setCategory('${cat}')" class="px-4 py-2 text-xs sm:text-sm font-bold transition-all ${active ? 'btn-liquid-primary' : 'liquid-glass-pill text-slate-700'}">
+                      ${cat}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- 5-Product Liquid Glass Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${filtered.map(product => `
+                <article onclick="navigateTo('detail', '${product.id}')" class="liquid-glass gloss-card group cursor-pointer p-4 sm:p-5 flex flex-col justify-between">
+                  <div class="relative z-10">
+                    <!-- Product Image Container -->
+                    ${renderProductVisualHTML(product, 'h-56', true)}
+
+                    <!-- Category & Rating Row -->
+                    <div class="flex items-center justify-between mt-4 mb-2">
+                      <span class="px-3 py-1 rounded-full bg-sky-100/80 border border-white text-[11px] font-bold text-sky-700 uppercase tracking-wide">
+                        ${product.category}
+                      </span>
+                      <span class="flex items-center gap-1 text-xs font-bold text-slate-700">
+                        <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        ${product.rating} <span class="text-slate-400 font-medium">(${product.reviews})</span>
+                      </span>
+                    </div>
+
+                    <!-- Title & Short Desc -->
+                    <h3 class="text-lg font-extrabold text-slate-900 group-hover:text-blue-600 transition-colors leading-snug">
+                      ${product.name}
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1.5 line-clamp-2 leading-relaxed">
+                      ${product.shortDesc}
+                    </p>
+                  </div>
+
+                  <!-- Price & View Details Footer -->
+                  <div class="relative z-10 flex items-center justify-between pt-4 mt-4 border-t border-white/70">
+                    <div>
+                      <div class="text-[11px] font-semibold text-slate-400 uppercase">Price</div>
+                      <div class="text-xl font-extrabold text-slate-900">${formatPKR(product.price)}</div>
+                    </div>
+                    <span class="btn-liquid-secondary px-4 py-2 text-xs font-bold inline-flex items-center gap-1.5 group-hover:bg-white">
+                      <span>View Details</span>
+                      <svg class="w-3.5 h-3.5 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                      </svg>
+                    </span>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. VIEW 2: DEDICATED PRODUCT DETAIL PAGE
+    // =========================================================================
+    function selectDetailVariant(variant) {
+      state.detailVariant = variant;
+      renderCurrentView();
+    }
+
+    function updateDetailQty(delta) {
+      state.detailQty = Math.max(1, Math.min(10, state.detailQty + delta));
+      const qtyEl = document.getElementById('detail-qty-val');
+      if (qtyEl) qtyEl.textContent = state.detailQty;
+    }
+
+    function regenerateActiveProductImage() {
+      const product = getProductById(state.activeProductId);
+      showToast('Regenerating Studio Photo', `Creating a fresh AI studio render for ${product.name}...`, 'info');
+      generateProductImage(product, true);
+    }
+
+    function renderProductDetailView() {
+      const product = getProductById(state.activeProductId);
+      const cache = state.imageCache[product.id] || { status: 'fallback', url: null };
+      const isReady = cache.status === 'ready' && cache.url;
+      const isLoading = cache.status === 'loading';
+
+      return `
+        <div class="view-enter space-y-6">
+          <!-- Back to Store Button -->
+          <div class="flex items-center justify-between">
+            <button onclick="navigateTo('store')" class="liquid-glass-pill px-5 py-2.5 text-sm font-bold text-slate-800 inline-flex items-center gap-2">
+              <svg class="w-4 h-4 text-sky-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+              <span>Back to Store</span>
+            </button>
+
+            <button onclick="regenerateActiveProductImage()" class="liquid-glass-pill px-4 py-2 text-xs font-bold text-sky-700 inline-flex items-center gap-1.5" title="Generate a fresh AI studio product image">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span>Regenerate Image</span>
+            </button>
+          </div>
+
+          <!-- Main Product Detail Glass Panel -->
+          <div class="liquid-glass-strong rounded-[36px] p-5 sm:p-8 lg:p-10">
+            <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+              <!-- Left: Large Product Gallery -->
+              <div class="lg:col-span-6 space-y-4">
+                <div class="gloss-card liquid-glass rounded-[30px] p-4 sm:p-6">
+                  <div data-product-img-slot="${product.id}" data-is-detail="true" class="relative w-full h-72 sm:h-[420px] rounded-[24px] bg-gradient-to-br from-white via-sky-50/80 to-indigo-50/70 border border-white overflow-hidden flex items-center justify-center p-6 shadow-inner">
+                    ${isReady ? `
+                      <img src="${cache.url}" alt="${product.name}" class="w-full h-full object-contain transition-transform duration-500 hover:scale-105 rounded-2xl" />
+                    ` : `
+                      <div class="w-full h-full flex items-center justify-center p-4">
+                        ${SVG_FALLBACKS[product.svgKey]}
+                      </div>
+                    `}
+                    ${isLoading ? `
+                      <div class="absolute inset-0 shimmer-wave pointer-events-none"></div>
+                      <div class="absolute bottom-3 left-3 px-3 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-white text-xs font-bold text-sky-700 flex items-center gap-2 shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-sky-500 animate-ping"></span>
+                        <span>Rendering Studio AI Photo...</span>
+                      </div>
+                    ` : ''}
+                  </div>
+                </div>
+
+                <!-- Technical Specifications Mini Glass Tiles -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  ${product.specs.map(spec => `
+                    <div class="liquid-glass rounded-[22px] p-3.5 text-center">
+                      <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${spec.label}</div>
+                      <div class="text-xs sm:text-sm font-extrabold text-slate-800 mt-1">${spec.value}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Right: Product Info & Actions -->
+              <div class="lg:col-span-6 space-y-6">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="px-3.5 py-1 rounded-full bg-sky-100/90 border border-white text-xs font-bold text-sky-700 uppercase">
+                    ${product.category}
+                  </span>
+                  <span class="px-3.5 py-1 rounded-full bg-emerald-100/90 border border-white text-xs font-bold text-emerald-700 inline-flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    ${product.stock}
+                  </span>
+                  <span class="ml-auto flex items-center gap-1 text-sm font-bold text-slate-700">
+                    <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    ${product.rating} <span class="text-slate-400 font-medium">(${product.reviews} reviews)</span>
+                  </span>
+                </div>
+
+                <div>
+                  <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                    ${product.name}
+                  </h1>
+                  <div class="text-3xl font-extrabold bg-gradient-to-r from-sky-600 to-indigo-600 bg-clip-text text-transparent mt-3">
+                    ${formatPKR(product.price)}
+                  </div>
+                </div>
+
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                  ${product.description}
+                </p>
+
+                <!-- Variant / Finish Selector -->
+                <div class="space-y-2.5">
+                  <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Select Finish</div>
+                  <div class="flex flex-wrap gap-2.5">
+                    ${product.variants.map(variant => {
+                      const active = state.detailVariant === variant;
+                      return `
+                        <button onclick="selectDetailVariant('${variant}')" class="px-4 py-2.5 text-xs sm:text-sm font-bold transition-all ${active ? 'btn-liquid-primary' : 'liquid-glass-pill text-slate-700'}">
+                          ${variant}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+
+                <!-- Quantity Stepper -->
+                <div class="space-y-2.5">
+                  <div class="text-xs font-bold uppercase tracking-wider text-slate-500">Quantity</div>
+                  <div class="inline-flex items-center liquid-glass-pill p-1.5 gap-4">
+                    <button onclick="updateDetailQty(-1)" class="w-9 h-9 rounded-full bg-white/80 hover:bg-white text-slate-800 font-extrabold flex items-center justify-center shadow-sm transition">−</button>
+                    <span id="detail-qty-val" class="w-8 text-center font-extrabold text-slate-900">${state.detailQty}</span>
+                    <button onclick="updateDetailQty(1)" class="w-9 h-9 rounded-full bg-white/80 hover:bg-white text-slate-800 font-extrabold flex items-center justify-center shadow-sm transition">+</button>
+                  </div>
+                </div>
+
+                <!-- Primary CTA Buttons -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+                  <button onclick="addToCartFromDetail()" class="btn-liquid-secondary py-4 px-6 text-sm font-extrabold flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <span>Add to Cart</span>
+                  </button>
+
+                  <button onclick="buyNowFromDetail()" class="btn-liquid-primary py-4 px-6 text-sm font-extrabold flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                    <span>Buy Now</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. SHOPPING CART LOGIC & SLIDE-OVER DRAWER
+    // =========================================================================
+    function addToCartFromDetail() {
+      const product = getProductById(state.activeProductId);
+      const existing = state.cart.find(
+        item => item.productId === product.id && item.variant === state.detailVariant
+      );
+
+      if (existing) {
+        existing.qty += state.detailQty;
+      } else {
+        state.cart.push({
+          productId: product.id,
+          variant: state.detailVariant,
+          qty: state.detailQty
+        });
+      }
+
+      saveCart();
+      updateHeaderBadges(true);
+      renderCartDrawer();
+      showToast('Added to Cart', `${state.detailQty}× ${product.name} (${state.detailVariant})`, 'success');
+    }
+
+    function buyNowFromDetail() {
+      const product = getProductById(state.activeProductId);
+      state.checkoutMode = 'buyNow';
+      state.buyNowItem = {
+        productId: product.id,
+        variant: state.detailVariant,
+        qty: state.detailQty
+      };
+      navigateTo('checkout');
+    }
+
+    function openCartDrawer() {
+      renderCartDrawer();
+      const backdrop = document.getElementById('cart-backdrop');
+      const drawer = document.getElementById('cart-drawer');
+      backdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        drawer.classList.remove('translate-x-[120%]');
+      });
+    }
+
+    function closeCartDrawer() {
+      const backdrop = document.getElementById('cart-backdrop');
+      const drawer = document.getElementById('cart-drawer');
+      backdrop.classList.add('opacity-0');
+      drawer.classList.add('translate-x-[120%]');
+      setTimeout(() => backdrop.classList.add('hidden'), 300);
+    }
+
+    function updateCartItemQty(index, delta) {
+      if (!state.cart[index]) return;
+      state.cart[index].qty += delta;
+      if (state.cart[index].qty <= 0) {
+        state.cart.splice(index, 1);
+      }
+      saveCart();
+      renderCartDrawer();
+    }
+
+    function removeCartItem(index) {
+      state.cart.splice(index, 1);
+      saveCart();
+      renderCartDrawer();
+    }
+
+    function renderCartDrawer() {
+      const container = document.getElementById('cart-items-container');
+      const subtitle = document.getElementById('cart-drawer-subtitle');
+      const footer = document.getElementById('cart-footer');
+      const totalItems = state.cart.reduce((sum, i) => sum + i.qty, 0);
+
+      subtitle.textContent = `${totalItems} ${totalItems === 1 ? 'item' : 'items'} selected`;
+
+      if (state.cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+            <div class="w-16 h-16 rounded-3xl bg-sky-100/80 border border-white flex items-center justify-center text-sky-600 mb-4 shadow-sm">
+              <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+              </svg>
+            </div>
+            <div class="text-base font-extrabold text-slate-900">Your cart is empty</div>
+            <p class="text-xs text-slate-500 mt-1 max-w-[220px]">Explore our Hydrogen Liquid Glass bike accessories to get started.</p>
+          </div>
+        `;
+        footer.classList.add('hidden');
+        return;
+      }
+
+      footer.classList.remove('hidden');
+      let subtotal = 0;
+
+      container.innerHTML = state.cart.map((item, idx) => {
+        const product = getProductById(item.productId);
+        subtotal += product.price * item.qty;
+        return `
+          <div class="liquid-glass rounded-[22px] p-3.5 flex items-center gap-3.5">
+            ${renderThumbnailHTML(product, 'w-16 h-16')}
+            <div class="flex-1 min-w-0">
+              <div class="text-sm font-extrabold text-slate-900 truncate">${product.name}</div>
+              <div class="text-[11px] font-semibold text-slate-500">${item.variant}</div>
+              <div class="text-sm font-extrabold text-blue-600 mt-1">${formatPKR(product.price * item.qty)}</div>
+            </div>
+            <div class="flex flex-col items-end gap-2">
+              <button onclick="removeCartItem(${idx})" class="text-slate-400 hover:text-rose-500 transition" aria-label="Remove item">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+              </button>
+              <div class="flex items-center gap-2 bg-white/80 rounded-full px-2 py-0.5 border border-white shadow-sm">
+                <button onclick="updateCartItemQty(${idx}, -1)" class="text-xs font-extrabold text-slate-700 px-1">−</button>
+                <span class="text-xs font-extrabold text-slate-900 min-w-[14px] text-center">${item.qty}</span>
+                <button onclick="updateCartItemQty(${idx}, 1)" class="text-xs font-extrabold text-slate-700 px-1">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cart-subtotal').textContent = formatPKR(subtotal);
+      document.getElementById('cart-total').textContent = formatPKR(subtotal);
+    }
+
+    function proceedToCheckoutFromCart() {
+      if (state.cart.length === 0) return;
+      state.checkoutMode = 'cart';
+      closeCartDrawer();
+      navigateTo('checkout');
+    }
+
+    // =========================================================================
+    // 9. VIEW 3: DEDICATED CHECKOUT PAGE
+    // =========================================================================
+    function getCheckoutItems() {
+      if (state.checkoutMode === 'buyNow' && state.buyNowItem) {
+        return [state.buyNowItem];
+      }
+      return state.cart;
+    }
+
+    function fillDemoCheckoutInfo() {
+      document.getElementById('co-name').value = 'Hamza Raza';
+      document.getElementById('co-phone').value = '+92 300 4589210';
+      document.getElementById('co-email').value = 'hamza.rider@aeroglass.demo';
+      document.getElementById('co-address').value = 'House 24-B, Model Town Phase 2';
+      document.getElementById('co-city').value = 'Lahore';
+      document.getElementById('co-notes').value = 'Please call 15 minutes before delivery.';
+      showToast('Demo Info Filled', 'Ready to place your demo order!', 'info');
+    }
+
+    function handlePlaceOrder(e) {
+      e.preventDefault();
+      const items = getCheckoutItems();
+      if (items.length === 0) {
+        showToast('No Items', 'Your checkout list is empty.', 'error');
+        navigateTo('store');
+        return;
+      }
+
+      const fullName = document.getElementById('co-name').value.trim();
+      const phone = document.getElementById('co-phone').value.trim();
+      const email = document.getElementById('co-email').value.trim();
+      const address = document.getElementById('co-address').value.trim();
+      const city = document.getElementById('co-city').value.trim();
+      const notes = document.getElementById('co-notes').value.trim();
+      const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked')?.value || 'Cash on Delivery';
+
+      if (!fullName || !phone || !address || !city) {
+        showToast('Missing Details', 'Please complete all required delivery fields.', 'error');
+        return;
+      }
+
+      const detailedItems = items.map(item => {
+        const product = getProductById(item.productId);
+        return {
+          productId: product.id,
+          name: product.name,
+          variant: item.variant,
+          qty: item.qty,
+          price: product.price,
+          lineTotal: product.price * item.qty
+        };
+      });
+
+      const subtotal = detailedItems.reduce((sum, i) => sum + i.lineTotal, 0);
+      const randomNum = Math.floor(1000 + Math.random() * 9000);
+      const order = {
+        id: `#AG-2026-${randomNum}`,
+        status: 'Order Placed • Demo',
+        date: new Date().toLocaleString('en-US', {
+          month: 'short', day: 'numeric', year: 'numeric',
+          hour: '2-digit', minute: '2-digit'
+        }),
+        customer: { fullName, phone, email, address, city, notes },
+        paymentMethod,
+        items: detailedItems,
+        subtotal,
+        shipping: 0,
+        total: subtotal
+      };
+
+      state.orders.unshift(order);
+      state.lastOrder = order;
+      saveOrders();
+
+      if (state.checkoutMode === 'cart') {
+        state.cart = [];
+        saveCart();
+      } else {
+        state.buyNowItem = null;
+      }
+
+      showToast('Order Placed!', `Demo order ${order.id} confirmed.`, 'success');
+      navigateTo('confirmation');
+    }
+
+    function renderCheckoutView() {
+      const items = getCheckoutItems();
+      const subtotal = items.reduce((sum, item) => sum + getProductById(item.productId).price * item.qty, 0);
+
+      if (items.length === 0) {
+        return `
+          <div class="view-enter liquid-glass-strong rounded-[36px] p-10 text-center max-w-xl mx-auto">
+            <h2 class="text-2xl font-extrabold text-slate-900">Your checkout is empty</h2>
+            <p class="text-sm text-slate-500 mt-2">Add a bike accessory to your cart or click Buy Now on any product.</p>
+            <button onclick="navigateTo('store')" class="btn-liquid-primary px-7 py-3 text-sm font-bold mt-6">Back to Store</button>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="view-enter space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button onclick="navigateTo('store')" class="liquid-glass-pill px-5 py-2.5 text-sm font-bold text-slate-800 inline-flex items-center gap-2">
+              <svg class="w-4 h-4 text-sky-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+              <span>Continue Shopping</span>
+            </button>
+
+            <button type="button" onclick="fillDemoCheckoutInfo()" class="liquid-glass-pill px-4 py-2 text-xs font-extrabold text-blue-600 inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+              <span>Fill Demo Info</span>
+            </button>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-7 items-start">
+            <!-- Left: Customer & Delivery Form -->
+            <form id="checkout-form" onsubmit="handlePlaceOrder(event)" class="lg:col-span-7 liquid-glass-strong rounded-[34px] p-6 sm:p-8 space-y-6">
+              <div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Checkout</h1>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">Demo checkout — no real payment is charged.</p>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label class="text-xs font-bold text-slate-700">Full Name *</label>
+                  <input id="co-name" type="text" required placeholder="e.g. Ali Khan" class="glass-input w-full px-4 py-3 text-sm" />
+                </div>
+                <div class="space-y-1.5">
+                  <label class="text-xs font-bold text-slate-700">Phone Number *</label>
+                  <input id="co-phone" type="tel" required placeholder="+92 300 0000000" class="glass-input w-full px-4 py-3 text-sm" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label class="text-xs font-bold text-slate-700">Email Address</label>
+                  <input id="co-email" type="email" placeholder="rider@example.com" class="glass-input w-full px-4 py-3 text-sm" />
+                </div>
+                <div class="space-y-1.5">
+                  <label class="text-xs font-bold text-slate-700">City *</label>
+                  <input id="co-city" type="text" required placeholder="e.g. Lahore, Karachi, Islamabad" class="glass-input w-full px-4 py-3 text-sm" />
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <label class="text-xs font-bold text-slate-700">Street Address *</label>
+                <input id="co-address" type="text" required placeholder="House / Street / Sector" class="glass-input w-full px-4 py-3 text-sm" />
+              </div>
+
+              <div class="space-y-1.5">
+                <label class="text-xs font-bold text-slate-700">Delivery Notes (Optional)</label>
+                <textarea id="co-notes" rows="2" placeholder="Any special instructions for the rider..." class="glass-input w-full px-4 py-3 text-sm resize-none"></textarea>
+              </div>
+
+              <!-- Payment Method Selector -->
+              <div class="space-y-2.5">
+                <label class="text-xs font-bold text-slate-700">Payment Method</label>
+                <div class="grid sm:grid-cols-3 gap-3">
+                  ${['Cash on Delivery', 'Demo Card', 'Bank Transfer'].map((method, i) => `
+                    <label class="liquid-glass rounded-[20px] p-3.5 flex items-center gap-2.5 cursor-pointer hover:bg-white/80 transition">
+                      <input type="radio" name="paymentMethod" value="${method}" ${i === 0 ? 'checked' : ''} class="accent-blue-600 w-4 h-4" />
+                      <span class="text-xs font-bold text-slate-800">${method}</span>
+                    </label>
+                  `).join('')}
+                </div>
+              </div>
+
+              <button type="submit" class="btn-liquid-primary w-full py-4 text-sm sm:text-base font-extrabold flex items-center justify-center gap-2">
+                <span>Place Order • ${formatPKR(subtotal)}</span>
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </button>
+            </form>
+
+            <!-- Right: Live Order Summary -->
+            <div class="lg:col-span-5 liquid-glass-strong rounded-[34px] p-6 sm:p-7 space-y-5">
+              <div class="flex items-center justify-between">
+                <h2 class="text-lg font-extrabold text-slate-900">Order Summary</h2>
+                <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-700 text-xs font-bold">
+                  ${items.reduce((s, i) => s + i.qty, 0)} Items
+                </span>
+              </div>
+
+              <div class="space-y-3 max-h-80 overflow-y-auto pr-1">
+                ${items.map(item => {
+                  const product = getProductById(item.productId);
+                  return `
+                    <div class="liquid-glass rounded-[22px] p-3 flex items-center gap-3">
+                      ${renderThumbnailHTML(product, 'w-14 h-14')}
+                      <div class="flex-1 min-w-0">
+                        <div class="text-sm font-extrabold text-slate-900 truncate">${product.name}</div>
+                        <div class="text-[11px] font-semibold text-slate-500">${item.variant} × ${item.qty}</div>
+                      </div>
+                      <div class="text-sm font-extrabold text-slate-900">${formatPKR(product.price * item.qty)}</div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <div class="space-y-2 pt-4 border-t border-white/80 text-sm">
+                <div class="flex justify-between text-slate-600">
+                  <span>Subtotal</span>
+                  <span class="font-bold text-slate-800">${formatPKR(subtotal)}</span>
+                </div>
+                <div class="flex justify-between text-slate-600">
+                  <span>Express Shipping</span>
+                  <span class="font-bold text-emerald-600">Free</span>
+                </div>
+                <div class="flex justify-between text-lg font-extrabold text-slate-900 pt-2.5 border-t border-slate-200/70">
+                  <span>Grand Total</span>
+                  <span class="bg-gradient-to-r from-sky-600 to-indigo-600 bg-clip-text text-transparent">${formatPKR(subtotal)}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 10. VIEW 4: ORDER CONFIRMATION SCREEN
+    // =========================================================================
+    function renderConfirmationView() {
+      const order = state.lastOrder || state.orders[0];
+      if (!order) {
+        navigateTo('store');
+        return '';
+      }
+
+      return `
+        <div class="view-enter max-w-2xl mx-auto">
+          <div class="liquid-glass-strong rounded-[38px] p-7 sm:p-10 text-center space-y-6">
+            <div class="w-20 h-20 mx-auto rounded-[28px] bg-gradient-to-br from-emerald-400 to-sky-500 flex items-center justify-center text-white shadow-xl shadow-emerald-400/30 border-2 border-white">
+              <svg class="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+
+            <div>
+              <span class="px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold uppercase tracking-wide">
+                ${order.status}
+              </span>
+              <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3">Thank You, ${order.customer.fullName}!</h1>
+              <p class="text-sm sm:text-base text-slate-600 mt-2">
+                Your demo order <span class="font-extrabold text-slate-900">${order.id}</span> has been placed and saved to your Orders list.
+              </p>
+            </div>
+
+            <div class="liquid-glass rounded-[26px] p-5 text-left space-y-3">
+              <div class="flex justify-between text-xs font-bold text-slate-500 uppercase">
+                <span>Order Details</span>
+                <span>${order.date}</span>
+              </div>
+              <div class="space-y-2">
+                ${order.items.map(item => `
+                  <div class="flex justify-between text-sm">
+                    <span class="text-slate-700 font-semibold">${item.qty}× ${item.name} <span class="text-slate-400">(${item.variant})</span></span>
+                    <span class="font-extrabold text-slate-900">${formatPKR(item.lineTotal)}</span>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="flex justify-between text-base font-extrabold text-slate-900 pt-3 border-t border-white/80">
+                <span>Total Paid (${order.paymentMethod})</span>
+                <span class="text-blue-600">${formatPKR(order.total)}</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+              <button onclick="navigateTo('orders')" class="btn-liquid-primary w-full sm:w-auto px-8 py-3.5 text-sm font-extrabold">
+                View My Orders
+              </button>
+              <button onclick="navigateTo('store')" class="btn-liquid-secondary w-full sm:w-auto px-8 py-3.5 text-sm font-extrabold">
+                Continue Shopping
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 11. VIEW 5: MY ORDERS (ORDER CARDS)
+    // =========================================================================
+    function clearAllDemoOrders() {
+      state.orders = [];
+      saveOrders();
+      renderCurrentView();
+      showToast('Orders Cleared', 'All demo orders have been removed.', 'info');
+    }
+
+    function renderOrdersView() {
+      return `
+        <div class="view-enter space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">My Orders</h1>
+              <p class="text-sm text-slate-500 mt-0.5">All your placed demo orders appear here as liquid-glass order cards.</p>
+            </div>
+            <div class="flex items-center gap-2.5">
+              ${state.orders.length > 0 ? `
+                <button onclick="clearAllDemoOrders()" class="liquid-glass-pill px-4 py-2.5 text-xs font-bold text-rose-600 hover:text-rose-700">
+                  Clear Demo Orders
+                </button>
+              ` : ''}
+              <button onclick="navigateTo('store')" class="btn-liquid-primary px-5 py-2.5 text-xs sm:text-sm font-bold">
+                Shop More
+              </button>
+            </div>
+          </div>
+
+          ${state.orders.length === 0 ? `
+            <div class="liquid-glass-strong rounded-[36px] p-12 text-center space-y-4">
+              <div class="w-16 h-16 mx-auto rounded-3xl bg-indigo-100/80 border border-white flex items-center justify-center text-indigo-600 shadow-sm">
+                <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                </svg>
+              </div>
+              <h2 class="text-xl font-extrabold text-slate-900">No orders placed yet</h2>
+              <p class="text-sm text-slate-500 max-w-sm mx-auto">
+                Click any product in the store and place a demo order to see it beautifully tracked here.
+              </p>
+              <button onclick="navigateTo('store')" class="btn-liquid-primary px-7 py-3 text-sm font-bold mt-2">
+                Explore Bike Accessories
+              </button>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 gap-6">
+              ${state.orders.map(order => `
+                <article class="liquid-glass-strong gloss-card rounded-[32px] p-5 sm:p-7 space-y-5">
+                  <!-- Order Card Header -->
+                  <div class="relative z-10 flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/80">
+                    <div class="flex flex-wrap items-center gap-3">
+                      <span class="text-lg font-extrabold text-slate-900">${order.id}</span>
+                      <span class="px-3 py-1 rounded-full bg-emerald-100/90 border border-white text-xs font-bold text-emerald-700 inline-flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        ${order.status}
+                      </span>
+                    </div>
+                    <div class="text-xs font-semibold text-slate-500">${order.date}</div>
+                  </div>
+
+                  <!-- Ordered Items Grid -->
+                  <div class="relative z-10 grid sm:grid-cols-2 gap-3.5">
+                    ${order.items.map(item => {
+                      const product = getProductById(item.productId);
+                      return `
+                        <div class="liquid-glass rounded-[22px] p-3 flex items-center gap-3.5">
+                          ${renderThumbnailHTML(product, 'w-14 h-14')}
+                          <div class="flex-1 min-w-0">
+                            <div class="text-sm font-extrabold text-slate-900 truncate">${item.name}</div>
+                            <div class="text-xs font-semibold text-slate-500">${item.variant} • Qty ${item.qty}</div>
+                          </div>
+                          <div class="text-sm font-extrabold text-slate-900">${formatPKR(item.lineTotal)}</div>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+
+                  <!-- Shipping & Total Footer -->
+                  <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-white/80 text-xs sm:text-sm">
+                    <div class="space-y-0.5 text-slate-600">
+                      <div><span class="font-bold text-slate-800">Deliver to:</span> ${order.customer.fullName} (${order.customer.phone})</div>
+                      <div>${order.customer.address}, ${order.customer.city}</div>
+                      <div><span class="font-bold text-slate-800">Payment:</span> ${order.paymentMethod}</div>
+                    </div>
+                    <div class="sm:text-right">
+                      <div class="text-[11px] font-bold uppercase text-slate-400">Total Paid</div>
+                      <div class="text-2xl font-extrabold bg-gradient-to-r from-sky-600 to-indigo-600 bg-clip-text text-transparent">
+                        ${formatPKR(order.total)}
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 12. INITIALIZE APPLICATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadPersistedState();
+      renderCurrentView();
+      updateHeaderBadges();
+      startStaggeredImageGeneration();
+    });
+  </script>
+</body>
+</html>
